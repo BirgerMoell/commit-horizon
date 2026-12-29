@@ -85,6 +85,15 @@ dialog::backdrop{background:#000c}dialog p{margin:16px 0;font-size:15px}dialog b
 #pace .note{font-size:13px;margin:24px 0;color:#aaa}
 #pace footer{border-top:1px solid #333}
 @media(max-width:700px){#steps>div{grid-template-columns:44px 1fr 75px 65px;gap:6px;font-size:12px}#comparison b{font-size:11vw}}
+
+#millions{margin-top:9vh;border-top:1px solid #444;padding-top:8vh}
+#millions .band{margin:42px 0}
+.band>div{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0;gap:8px}
+.band canvas{position:static;display:block;height:auto;width:100%;touch-action:pan-y}
+.band b{font-size:clamp(16px,2.4vw,25px);letter-spacing:-.04em}
+.band .readout{font:13px monospace;color:#ddd}
+#pace .jump{display:inline-block;margin-top:18px}
+@media(max-width:550px){.band .readout{font-size:11px}.band small{letter-spacing:0}}
 </style>
 <main>
 <header><strong><svg width="31" height="31" viewBox="-16 -16 32 32" id="mark"></svg>Commit Horizon</strong><button onclick="info.showModal()">Methodology　↗</button></header>
@@ -109,6 +118,14 @@ dialog::backdrop{background:#000c}dialog p{margin:16px 0;font-size:15px}dialog b
 <h3>Days per billion <small style="float:right">Reached</small></h3>
 <div id="steps"></div>
 <p class="note">Estimated from monthly totals, starting February 2011. Each bar covers one full billion. The most recent billion counts backward from the latest update. <a href="#info" onclick="info.showModal();return false">Methodology</a></p>
+<div id="millions">
+<small>03　 /　 One dot per million</small>
+<h2>Every million commits</h2>
+<p id="millionIntro"></p>
+<p class="note">Each row holds 50 million commits. Brighter dots mean faster growth. Tap a dot or use the arrow keys to see its estimated date and duration.</p>
+<div id="bands"></div>
+<a class="jump" href="#pace">↑ Back to billions</a>　<a class="jump" href="#">Back to top ↑</a>
+</div>
 <footer><span>Data via <a href="https://www.gharchive.org/">GH Archive</a> &amp; <a href="https://play.clickhouse.com/">ClickHouse</a></span><a href="https://github.com/BirgerMoell/commit-horizon">View source ↗</a></footer>
 </div>
 <dialog id="info"><button onclick="info.close()" aria-label="Close">×</button><h2>Behind the curve</h2>
@@ -157,6 +174,48 @@ function milestones(){
   el('#steps').innerHTML=blocks.map(({date,duration},j)=>
     '<div><span style="text-align:left">'+(j+1)+'B</span><div><i style="width:'+100*duration/max+'%"></i></div><span>'+days(duration)+'</span><time>'+new Date(date).toLocaleString('en-US',{timeZone:'UTC',month:'short',year:'numeric'})+'</time></div>'
   ).join('')
+  const count=Math.floor(sum/1e6)
+  const dates=Array.from({length:count+1},(_,k)=>at(k*1e6))
+  const minutes=dates.slice(1).map((v,k)=>(v-dates[k])/60000)
+  const slow=Math.max(...minutes), fast=Math.min(...minutes)
+  const duration=m=>m>=2880?(m/1440).toFixed(1)+' days':m>=60?(m/60).toFixed(1)+' hours':m.toFixed(1)+' min'
+  const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'})
+  const num=k=>k.toLocaleString('en-US')
+  el('#millionIntro').textContent=num(count)+' million-commit milestones. The first took '+duration(minutes[0])+'. The latest took '+duration(minutes[count-1])+'.'
+  for(let offset=0;offset<count;offset+=1000){
+    const len=Math.min(1000,count-offset),rows=Math.ceil(len/50)
+    const box=document.createElement('div')
+    box.className='band'
+    box.innerHTML='<div><b>'+offset/1000+'B → '+(offset+len)/1000+'B</b><small>'+fmt.format(dates[offset])+' – '+fmt.format(dates[offset+len])+'</small></div><canvas width="1500" height="'+rows*30+'" tabindex="0" role="slider" aria-label="Million commits reached" aria-valuemin="'+(offset+1)+'" aria-valuemax="'+(offset+len)+'"></canvas><div class="readout"><span></span><span></span><span></span></div>'
+    el('#bands').append(box)
+    const plot=box.querySelector('canvas'),ctx=plot.getContext('2d'),fields=box.querySelectorAll('span')
+    const dots=document.createElement('canvas')
+    dots.width=plot.width;dots.height=plot.height
+    const ink=dots.getContext('2d')
+    const dot=(context,k,r)=>{context.beginPath();context.arc(k%50*30+15,Math.floor(k/50)*30+15,r,0,Math.PI*2)}
+    for(let k=0;k<len;k++){
+      const light=Math.log(slow/minutes[offset+k])/Math.log(slow/fast)
+      ink.fillStyle='rgba(255,255,255,'+(.22+.78*light**2)+')'
+      dot(ink,k,8.5);ink.fill()
+    }
+    let selected=-1
+    function select(k){
+      if(k===selected||k<0||k>=len)return
+      selected=k
+      ctx.clearRect(0,0,plot.width,plot.height);ctx.drawImage(dots,0,0)
+      ctx.strokeStyle='white';ctx.lineWidth=3;dot(ctx,k,13);ctx.stroke()
+      const j=offset+k
+      const labels=[num(j+1)+'M',fmt.format(dates[j+1]),duration(minutes[j])]
+      fields.forEach((v,index)=>v.textContent=labels[index])
+      plot.setAttribute('aria-valuenow',j+1);plot.setAttribute('aria-valuetext',labels.join(', '))
+    }
+    plot.onpointerdown=plot.onpointermove=e=>select(Math.floor(e.offsetY/plot.clientHeight*rows)*50+Math.floor(e.offsetX/plot.clientWidth*50))
+    plot.onkeydown=e=>{
+      const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:50,ArrowDown:-50,Home:-selected,End:len-selected-1}[e.key]
+      if(delta!==undefined){e.preventDefault();select(Math.max(0,Math.min(len-1,selected+delta)))}
+    }
+    select(len-1)
+  }
 }
 milestones()
 function build(){
