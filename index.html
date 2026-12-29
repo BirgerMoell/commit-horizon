@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commit Horizon — Public GitHub activity</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Singularity — Commit Horizon</title>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -11,15 +11,18 @@
 <meta property="og:title" content="The Singularity — Commit Horizon">
 <meta property="og:description" content="Watch 15 years of GitHub activity unfold in 10 seconds, from the first million commits to billions.">
 <meta property="og:url" content="https://singularity.birgermoell.com/">
-<meta property="og:image" content="https://singularity.birgermoell.com/social.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://singularity.birgermoell.com/horizon-card.jpg">
+<meta property="og:image:secure_url" content="https://singularity.birgermoell.com/horizon-card.jpg">
+<meta property="og:locale" content="en_US">
+<link rel="image_src" href="https://singularity.birgermoell.com/horizon-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Singularity. A bright arc of particles traces GitHub commit growth from 2011 to 2026.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Singularity — Commit Horizon">
 <meta name="twitter:description" content="Watch 15 years of GitHub activity unfold in 10 seconds, from the first million commits to billions.">
-<meta name="twitter:image" content="https://singularity.birgermoell.com/social.png">
+<meta name="twitter:image" content="https://singularity.birgermoell.com/horizon-card.jpg">
 <meta name="twitter:image:alt" content="The Singularity. A bright arc of particles traces GitHub commit growth from 2011 to 2026.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#050505;color:#fafafa;font:12px Arial,sans-serif}
@@ -94,7 +97,7 @@ dialog::backdrop{background:#000c}dialog p{margin:16px 0;font-size:15px}dialog b
 .band .readout{font:13px monospace;color:#ddd}
 #pace .jump{display:inline-block;margin-top:18px}
 @media(max-width:550px){.band .readout{font-size:11px}.band small{letter-spacing:0}}
-</style>
+</style></head><body>
 <main>
 <header><strong><svg width="31" height="31" viewBox="-16 -16 32 32" id="mark"></svg>Commit Horizon</strong><button onclick="info.showModal()">Methodology　↗</button></header>
 <section><div id="epoch" aria-hidden="true"></div><canvas aria-label="Commit history. Use the timeline slider to inspect each month."></canvas>
@@ -182,6 +185,7 @@ function milestones(){
   const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'})
   const num=k=>k.toLocaleString('en-US')
   el('#millionIntro').textContent=num(count)+' million-commit milestones. The first took '+duration(minutes[0])+'. The latest took '+duration(minutes[count-1])+'.'
+  const panels=[]
   for(let offset=0;offset<count;offset+=1000){
     const len=Math.min(1000,count-offset),rows=Math.ceil(len/50)
     const box=document.createElement('div')
@@ -198,24 +202,84 @@ function milestones(){
       ink.fillStyle='rgba(255,255,255,'+(.22+.78*light**2)+')'
       dot(ink,k,8.5);ink.fill()
     }
-    let selected=-1
+    let selected=-1,lit=reduced?len:0,manual=false
+    function paint(){
+      ctx.clearRect(0,0,plot.width,plot.height)
+      ctx.globalAlpha=.16
+      ctx.drawImage(dots,0,0)
+      ctx.globalAlpha=1
+      const y=Math.floor(lit/50)*30,x=lit%50*30
+      if(y)ctx.drawImage(dots,0,0,1500,y,0,0,1500,y)
+      if(x)ctx.drawImage(dots,0,y,x,30,0,y,x,30)
+      if(lit>0&&lit<len){
+        ctx.save()
+        ctx.shadowColor='#fff';ctx.shadowBlur=16
+        const trail=Math.min(lit,12+Math.floor(60*(offset+lit)/count))
+        for(let q=trail-1;q>=0;q--){
+          ctx.globalAlpha=(1-q/trail)**2
+          ctx.fillStyle='white';dot(ctx,lit-q-1,11-q/trail*3);ctx.fill()
+        }
+        ctx.restore()
+      }
+      if(selected>=0&&(manual||lit===len)){
+        ctx.strokeStyle='white';ctx.lineWidth=3;dot(ctx,selected,13);ctx.stroke()
+      }
+    }
     function select(k){
       if(k===selected||k<0||k>=len)return
       selected=k
-      ctx.clearRect(0,0,plot.width,plot.height);ctx.drawImage(dots,0,0)
-      ctx.strokeStyle='white';ctx.lineWidth=3;dot(ctx,k,13);ctx.stroke()
+
       const j=offset+k
       const labels=[num(j+1)+'M',fmt.format(dates[j+1]),duration(minutes[j])]
       fields.forEach((v,index)=>v.textContent=labels[index])
       plot.setAttribute('aria-valuenow',j+1);plot.setAttribute('aria-valuetext',labels.join(', '))
     }
-    plot.onpointerdown=plot.onpointermove=e=>select(Math.floor(e.offsetY/plot.clientHeight*rows)*50+Math.floor(e.offsetX/plot.clientWidth*50))
+    function inspect(k){manual=true;select(k);paint()}
+    plot.onpointerdown=plot.onpointermove=e=>inspect(Math.floor(e.offsetY/plot.clientHeight*rows)*50+Math.floor(e.offsetX/plot.clientWidth*50))
     plot.onkeydown=e=>{
       const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:50,ArrowDown:-50,Home:-selected,End:len-selected-1}[e.key]
-      if(delta!==undefined){e.preventDefault();select(Math.max(0,Math.min(len-1,selected+delta)))}
+      if(delta!==undefined){e.preventDefault();inspect(Math.max(0,Math.min(len-1,selected+delta)))}
     }
-    select(len-1)
+    select(reduced?len-1:0);paint()
+    panels.push({plot,offset,len,reveal(value){
+      const next=Math.max(0,Math.min(len,Math.floor(value-offset)))
+      if(next===lit)return
+      lit=next
+      if(!lit)manual=false
+      if(!manual)select(Math.max(0,lit-1))
+      paint()
+    }})
   }
+  if(reduced)return
+  // Advance one continuous front. Scrolling unlocks each successive grid.
+  let target=0,front=0,frameId=0,previous=0
+  function advance(now){
+    const dt=previous?Math.min(64,now-previous):16
+    previous=now
+    const speed=.135*Math.pow(32,front/count)
+    front=Math.min(target,front+dt*Math.max(speed,(target-front-2100)/920))
+    for(const panel of panels)panel.reveal(front)
+    if(front<target)frameId=requestAnimationFrame(advance)
+    else frameId=previous=0
+  }
+  function discover(){
+    const threshold=innerHeight*.86
+    for(const panel of panels){
+      const rect=panel.plot.getBoundingClientRect()
+      if(rect.bottom<0)front=Math.max(front,panel.offset+panel.len)
+      if(rect.top<threshold||rect.bottom<=innerHeight)
+        target=panel.offset+panel.len
+      else break
+    }
+    if(panels[0].plot.getBoundingClientRect().top>innerHeight+100){
+      target=front=0
+      for(const panel of panels)panel.reveal(0)
+    }
+    if(!frameId&&front<target)frameId=requestAnimationFrame(advance)
+  }
+  addEventListener('scroll',discover,{passive:true})
+  addEventListener('resize',discover)
+  discover()
 }
 milestones()
 function build(){
@@ -339,4 +403,4 @@ else window.addEventListener("resize",build)
 if(!reduced)start()
 else stop()
 }
-</script></html>
+</script></body></html>
