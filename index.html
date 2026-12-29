@@ -71,6 +71,20 @@ dialog::backdrop{background:#000c}dialog p{margin:16px 0;font-size:15px}dialog b
   output{font-size:clamp(22px,3.55cqw,42px)}
   small,time{font-size:clamp(9px,1.35cqw,12px)}
 }
+
+#pace{width:min(90vw,max(620px,84vh));margin:auto;border-top:1px solid #444;padding:9vh 0 6vh}
+#pace h2{text-wrap:balance;font:normal clamp(38px,6vh,85px)/1.05 'Times New Roman',serif;letter-spacing:-.055em;margin:22px 0 32px}
+#pace h3{font-size:16px;margin:55px 0 16px}
+#comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:35px 0}
+#comparison b{display:block;font:normal clamp(42px,8vh,105px)/1.2 Arial;letter-spacing:-.07em}
+#comparison div{border-top:1px solid #444;padding:18px 0}
+#comparison b span{font-size:.35em;letter-spacing:0}
+#steps>div{display:grid;grid-template-columns:68px 1fr 100px 100px;align-items:center;gap:12px;border-top:1px solid #292929;padding:16px 0;font:14px monospace}
+#steps i{height:9px;background:#fff;display:block}
+#steps span,#steps time{text-align:right}
+#pace .note{font-size:13px;margin:24px 0;color:#aaa}
+#pace footer{border-top:1px solid #333}
+@media(max-width:700px){#steps>div{grid-template-columns:44px 1fr 75px 65px;gap:6px;font-size:12px}#comparison b{font-size:11vw}}
 </style>
 <main>
 <header><strong><svg width="31" height="31" viewBox="-16 -16 32 32" id="mark"></svg>Commit Horizon</strong><button onclick="info.showModal()">Methodology　↗</button></header>
@@ -85,9 +99,20 @@ dialog::backdrop{background:#000c}dialog p{margin:16px 0;font-size:15px}dialog b
 <div><small id="metric">Total commits</small><output></output></div>
 <div><small>Active accounts</small><output></output></div>
 <div><small id="rate">Commits / second</small><output></output></div></div>
-<footer><span>Data via <a href="https://www.gharchive.org/">GH Archive</a> &amp; <a href="https://play.clickhouse.com/">ClickHouse</a></span><a href="https://github.com/BirgerMoell/commit-horizon">View source ↗</a></footer>
+<footer><a href="#pace">Every billion ↓</a><span>GitHub activity　 /　 UTC</span></footer>
 </main>
+<div id="pace">
+<small>02　 /　 The pace of code</small>
+<h2>How long does a billion commits take?</h2>
+<div id="comparison"><div><small>First billion</small><b id="firstB"></b></div><div><small>Most recent billion</small><b id="lastB"></b></div></div>
+<p id="speed"></p>
+<h3>Days per billion <small style="float:right">Reached</small></h3>
+<div id="steps"></div>
+<p class="note">Estimated from monthly totals, starting February 2011. Each bar covers one full billion. The most recent billion counts backward from the latest update. <a href="#info" onclick="info.showModal();return false">Methodology</a></p>
+<footer><span>Data via <a href="https://www.gharchive.org/">GH Archive</a> &amp; <a href="https://play.clickhouse.com/">ClickHouse</a></span><a href="https://github.com/BirgerMoell/commit-horizon">View source ↗</a></footer>
+</div>
 <dialog id="info"><button onclick="info.close()" aria-label="Close">×</button><h2>Behind the curve</h2>
+<p>Milestone dates assume an even pace within each UTC month. The first billion starts at the beginning of this archive. Durations are rounded to the nearest day.</p>
 <p id="asof"></p>
 <p>Pushes shows monthly public GitHub push events. A push can contain multiple commits. For February 2011 through September 2025 we sum reported sizes from 1 to 100 to limit bulk imports.</p>
 <p>Commit totals and rates from October 2025 onward are estimates because the archive lacks consistent push sizes. We multiply each month’s observed pushes by <span id="ratio"></span>, the filtered commit total divided by all pushes in October 2024 through September 2025. Changes in push size or automation can make these estimates inaccurate.</p>
@@ -110,6 +135,30 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches
 let position=reduced?d.length-1:0, burst=0, last=-1
 let sum=0,mode=0,i=position,timer,w,h,base,amp,ys,layer=document.createElement('canvas'),a=layer.getContext('2d'),n=d.length-1
 for(let r of d)r.total=sum+=r.commits
+function milestones(){
+  const billion=1e9, day=86400000, end=Date.parse(through.replace(' ','T')+'Z')+1000
+  function at(count){
+    const row=d.find(r=>r.total>=count)
+    const year=Math.floor(row.month/100),month=row.month%100
+    const start=Date.UTC(year,month-1,1)
+    const finish=row===d[n]?end:Date.UTC(year,month,1)
+    return start+(finish-start)*(count-row.total+row.commits)/row.commits
+  }
+  const first=(at(billion)-at(0))/day, recent=(end-at(sum-billion))/day
+  const days=v=>Math.round(v).toLocaleString('en-US')+' <span>days</span>'
+  el('#firstB').innerHTML=days(first)
+  el('#lastB').innerHTML=days(recent)
+  el('#speed').textContent='The most recent billion arrived '+(first/recent).toFixed(1)+'× as fast as the first.'
+  const blocks=Array.from({length:Math.floor(sum/billion)},(_,j)=>{
+    const date=at((j+1)*billion)
+    return {date,duration:(date-at(j*billion))/day}
+  })
+  const max=Math.max(...blocks.map(b=>b.duration))
+  el('#steps').innerHTML=blocks.map(({date,duration},j)=>
+    '<div><span style="text-align:left">'+(j+1)+'B</span><div><i style="width:'+100*duration/max+'%"></i></div><span>'+days(duration)+'</span><time>'+new Date(date).toLocaleString('en-US',{timeZone:'UTC',month:'short',year:'numeric'})+'</time></div>'
+  ).join('')
+}
+milestones()
 function build(){
 w=c.clientWidth;h=c.clientHeight;let scale=Math.min(devicePixelRatio,2)
 for(let b of [c,layer]){b.width=w*scale;b.height=h*scale;b.getContext('2d').scale(scale,scale)}
