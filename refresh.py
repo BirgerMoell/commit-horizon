@@ -21,3 +21,11 @@ for r in rows:
 result=dict(through=latest, accounts=raw['totals']['accounts'], calibration=ratio, data=rows)
 print(latest, result['accounts'], ratio, sum(r['commits'] for r in rows),rows[-1])
 path.write_text(json.dumps(result,indent=2)+'\n')
+
+# Ship one coherent snapshot even when browsers cache HTML and JSON separately.
+page = pathlib.Path('index.html')
+head, marker, rest = page.read_text().partition('<script type="application/json" id="snapshot">')
+_, closing, tail = rest.partition('</script>')
+assert marker and closing
+snapshot = json.dumps(result, separators=(',', ':')).replace('<', r'\u003c')
+page.write_text(head + marker + snapshot + closing + tail)
