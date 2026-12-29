@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commit Horizon — Public GitHub activity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#fafafa;font:12px Arial,sans-serif}
+main{height:100svh;min-height:640px;display:flex;flex-direction:column;padding:0 5vw}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header,footer{height:10vh;min-height:70px}header{border-bottom:1px solid #333}
+strong{font-size:16px;letter-spacing:-.6px;display:flex;align-items:center;gap:12px}
+svg{vertical-align:middle}button,a{color:inherit}button{background:none;border:none;cursor:pointer;font:inherit;padding:10px 0}
+button:hover,a:hover{color:#aaa}
+section{position:relative;flex:1}
+canvas{position:absolute;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+article{position:absolute;top:7%;pointer-events:none}
+label,small,time,.ticks{font:11px 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.3px;color:#bbb}
+h1{font:normal min(9vw,15vh) 'Times New Roman',serif;letter-spacing:-.074em;margin:2vh 0 1.8vh;line-height:.95}
+p{font-size:16px;line-height:1.55;color:#bbb;margin:0}
+nav{display:inline-flex;border:1px solid #444;border-radius:30px;padding:3px;pointer-events:auto;margin-top:3vh;background:#090909}
+nav button{padding:9px 18px;border-radius:24px;color:#bbb}
+[aria-pressed=true]{color:black!important;background:white}
+.ticks{position:absolute;bottom:2%;left:0;right:0;display:flex;justify-content:space-between;pointer-events:none}
+.row{border-top:1px solid #333;border-bottom:1px solid #333;padding:2.8vh 0}
+output{display:block;font-size:clamp(23px,3vw,54px);letter-spacing:-.05em;margin-top:8px;font-variant-numeric:tabular-nums}
+#play{border:1px solid #666;width:48px;height:48px;border-radius:100%;font-size:16px;margin-right:18px}
+#play:hover{background:white;color:black}
+input{width:100%;accent-color:white;height:12px;cursor:pointer;margin:0;position:absolute;bottom:7%;left:0}
+footer{color:#aaa}a{text-underline-offset:4px}
+input{appearance:none;background:linear-gradient(#777,#777) center/100% 1px no-repeat}input::-webkit-slider-thumb{appearance:none;background:white;width:11px;height:11px;border-radius:50%}
+dialog{background:#101010;border:1px solid #444;color:white;max-width:min(510px,94vw);padding:30px}
+dialog::backdrop{background:#000c}dialog p{margin:16px 0;font-size:15px}dialog button{float:right;font-size:22px}h2{font:36px Georgia;margin:0}
+@media(max-width:700px){h1{font-size:13vw}article{top:5%}p{font-size:14px;max-width:290px}small,label,.ticks{font-size:9px;letter-spacing:.7px}strong{font-size:14px;gap:6px}.row{display:grid;grid-template-columns:1fr 1fr;gap:18px 6px}#play{width:38px;height:38px;margin-right:8px}footer{font-size:11px}nav{margin-top:16px}header,footer{height:8vh;min-height:56px}output{font-size:5.6vw}main{min-height:720px}}
+</style>
+<main>
+<header><strong><svg width="31" height="31" viewBox="-16 -16 32 32" id="mark"></svg>Commit Horizon</strong><button onclick="info.showModal()">Methodology　↗</button></header>
+<section><canvas aria-label="Commit history. Use the timeline slider to inspect each month."></canvas>
+<article><label>GitHub activity　 /　 2011 — 2025</label>
+<h1>The Singularity</h1>
+<p>Fourteen years of public code.<br>Nearly 50 million GitHub accounts.</p>
+<nav><button aria-pressed="true">Cumulative</button><button aria-pressed="false">Monthly</button></nav></article>
+<input type="range" min="0" max="175" value="175" aria-label="Month">
+<div class="ticks"></div></section>
+<div class="row"><strong><button id="play" aria-label="Replay timeline">▶</button><time></time></strong>
+<div><small id="metric">Total commits</small><output></output></div>
+<div><small>Active accounts</small><output></output></div>
+<div><small>Commits / second</small><output></output></div></div>
+<footer><span>Data via <a href="https://www.gharchive.org/">GH Archive</a> &amp; <a href="https://play.clickhouse.com/">ClickHouse</a></span><a href="https://github.com/BirgerMoell/commit-horizon">View source ↗</a></footer>
+</main>
+<dialog id="info"><button onclick="info.close()" aria-label="Close">×</button><h2>Behind the curve</h2>
+<p>From February 2011 through September 2025, about 49.5 million distinct GitHub logins pushed 8.86 billion reported commits. September’s monthly volume grew 55-fold from 2011 to 2025, but fell 21% from September 2024. The record shows rapid growth with reversals. It doesn’t establish an exponential law.</p>
+<p>The bright line plots cumulative or monthly commits on a linear scale from zero. The surrounding particles are illustrative. Active accounts and average commits per second always refer to the selected UTC month.</p>
+<p>We sum public PushEvent sizes from 1 to 100 to limit bulk imports and extreme spikes. Repeated commits and bots can count. Pushers may differ from authors. ClickHouse’s uniq estimates distinct logins. Archive gaps can affect totals. October 2025 is excluded because push sizes disappear during that month.</p>
+<p><a href="data.json" download>Download data</a>　 <a href="query.sql">View SQL</a></p></dialog>
+<script>
+for(let j=0;j<24;j++)mark.innerHTML+='<path stroke="white" stroke-width="1.5" transform="rotate('+j*15+')" d="M0 5V15"/>'
+const el=s=>document.querySelector(s),c=el('canvas'),g=c.getContext('2d'),slider=el('input'),buttons=document.querySelectorAll('nav button')
+fetch('data.json').then(r=>r.json()).then(({data:d})=>{
+let sum=0,mode=0,i=d.length-1,timer,w,h,base,amp,ys,layer=document.createElement('canvas'),a=layer.getContext('2d'),n=i
+for(let r of d)r.total=sum+=r.commits
+function build(){
+w=c.clientWidth;h=c.clientHeight;let scale=Math.min(devicePixelRatio,2)
+for(let b of [c,layer]){b.width=w*scale;b.height=h*scale;b.getContext('2d').scale(scale,scale)}
+base=h*.91-10;amp=base-Math.max(h*.09,el('article').offsetTop+el('article').offsetHeight+20-(innerWidth>700?mode?115:190:0))
+let vals=d.map(r=>mode?r.commits:r.total),peak=Math.max(...vals)
+ys=vals.map(v=>base-amp*v/peak)
+let seed=9,rand=()=> (seed=seed*16807%2147483647)/2147483647
+let step=innerWidth<700?4:2
+el('.ticks').innerHTML=''
+for(let k=0;k<=14;k+=step){
+let x=k/14*w
+a.fillStyle='#ffffff10';a.fillRect(x,h*.06,1,base-h*.06)
+el('.ticks').innerHTML+='<span>'+(2011+k)+'</span>'
+}
+if(step===4)el('.ticks').innerHTML='<span>2011</span><span>2018</span><span>2025</span>'
+function y(t){let p=t*n,k=Math.floor(p);return ys[k]+((ys[k+1]??ys[k])-ys[k])*(p-k)}
+a.globalCompositeOperation='lighter'
+for(let l=0;l<105;l++){
+let f=l/105
+a.beginPath()
+for(let x=0;x<=w;x+=2){
+let t=x/w,b=y(t),v=b+(base-b)*f*f*.92+Math.sin(11*t+f*7)*f*amp*.064+Math.sin(t*21-f*13)*f*amp*.034
+a.lineTo(x,v)
+}
+a.strokeStyle='rgba(255,255,255,'+(.105*(1-f)+.018)+')';a.lineWidth=.65;a.stroke()
+}
+for(let j=0;j<w*70;j++){
+let t=rand(),b=y(t),spread=3+(base-b)*.47+amp*.043,r=rand()**3,sz=.25+rand()**4*1.35
+let v=b+(rand()<.66?1:-1)*r*spread*(rand()+.7)
+if(v>base+9)continue
+a.fillStyle='rgba(255,255,255,'+(.08+rand()*.78)*(1-r*.65)+')';a.fillRect(w*t,v,sz,sz)
+}
+a.beginPath();ys.forEach((v,k)=>a.lineTo(k*w/n,v))
+a.strokeStyle='white';a.shadowColor='white'
+for(let blur of [35,12,3,0]){a.shadowBlur=blur;a.lineWidth=blur?2:1.3;a.stroke()}
+a.shadowBlur=0;draw()
+}
+function draw(){
+let x=i*w/n,b=ys[i],r=d[i],m=r.month%100,year=Math.floor(r.month/100)
+g.clearRect(0,0,w,h);g.drawImage(layer,0,0,w,h)
+g.fillStyle='#050505bb';g.fillRect(x,0,w-x,h)
+g.fillStyle='#aaa';g.fillRect(x-1,b,1,h*.93-b)
+let glow=g.createRadialGradient(x,b,0,x,b,88)
+;['white','#ffffff66','#ffffff17','#fff0'].forEach((v,k)=>glow.addColorStop([0,.09,.4,1][k],v))
+g.fillStyle=glow;g.fillRect(x-88,b-88,176,176)
+g.fillStyle='white';g.beginPath();g.arc(Math.min(w-4,Math.max(4,x)),b,4,0,7);g.fill()
+slider.value=i;slider.setAttribute('aria-valuetext',el('time').textContent=new Date(year,m-1).toLocaleString('en-US',{month:'short',year:'numeric'}))
+let out=document.querySelectorAll('output')
+out[0].value=(mode?r.commits:r.total).toLocaleString('en-US')
+out[1].value=r.accounts.toLocaleString('en-US')
+out[2].value=(r.commits/86400/new Date(year,m,0).getDate()).toFixed(2)
+}
+function stop(){clearInterval(timer);timer=null;play.textContent='▶';play.setAttribute('aria-label','Play timeline')}
+play.onclick=()=>{if(timer)return stop();if(i===n)i=0;draw();play.textContent='Ⅱ';play.setAttribute('aria-label','Pause timeline');timer=setInterval(()=>{i++;draw();if(i===n)stop()},85)}
+slider.oninput=()=>{stop();i=+slider.value;draw()}
+function seek(e){stop();i=Math.max(0,Math.min(n,Math.round(n*e.offsetX/w)));draw()}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);seek(e)}
+c.onpointermove=e=>{if(e.buttons)seek(e)}
+buttons.forEach((btn,k)=>btn.onclick=()=>{mode=k;buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn));metric.textContent=k?'Monthly commits':'Total commits';build()})
+new ResizeObserver(build).observe(c)
+})
+</script></html>

@@ -1,0 +1,1098 @@
+{
+	"meta":
+	[
+		{
+			"name": "month",
+			"type": "UInt32"
+		},
+		{
+			"name": "commits",
+			"type": "UInt64"
+		},
+		{
+			"name": "accounts",
+			"type": "UInt64"
+		},
+		{
+			"name": "pushes",
+			"type": "UInt64"
+		}
+	],
+
+	"data":
+	[
+		{
+			"month": 201102,
+			"commits": 738697,
+			"accounts": 38948,
+			"pushes": 345175
+		},
+		{
+			"month": 201103,
+			"commits": 1460409,
+			"accounts": 56875,
+			"pushes": 681456
+		},
+		{
+			"month": 201104,
+			"commits": 1433758,
+			"accounts": 59937,
+			"pushes": 680176
+		},
+		{
+			"month": 201105,
+			"commits": 1583488,
+			"accounts": 64533,
+			"pushes": 741332
+		},
+		{
+			"month": 201106,
+			"commits": 1550368,
+			"accounts": 66583,
+			"pushes": 726015
+		},
+		{
+			"month": 201107,
+			"commits": 1664886,
+			"accounts": 67854,
+			"pushes": 781610
+		},
+		{
+			"month": 201108,
+			"commits": 1750663,
+			"accounts": 72062,
+			"pushes": 831004
+		},
+		{
+			"month": 201109,
+			"commits": 1889302,
+			"accounts": 78865,
+			"pushes": 916672
+		},
+		{
+			"month": 201110,
+			"commits": 2045692,
+			"accounts": 84299,
+			"pushes": 995174
+		},
+		{
+			"month": 201111,
+			"commits": 1970136,
+			"accounts": 87806,
+			"pushes": 952442
+		},
+		{
+			"month": 201112,
+			"commits": 2014886,
+			"accounts": 89774,
+			"pushes": 976807
+		},
+		{
+			"month": 201201,
+			"commits": 2302458,
+			"accounts": 98864,
+			"pushes": 1103804
+		},
+		{
+			"month": 201202,
+			"commits": 2521139,
+			"accounts": 109664,
+			"pushes": 1216300
+		},
+		{
+			"month": 201203,
+			"commits": 3026415,
+			"accounts": 123603,
+			"pushes": 1470204
+		},
+		{
+			"month": 201204,
+			"commits": 3307781,
+			"accounts": 128217,
+			"pushes": 1562888
+		},
+		{
+			"month": 201205,
+			"commits": 3617071,
+			"accounts": 134020,
+			"pushes": 1620293
+		},
+		{
+			"month": 201206,
+			"commits": 3499432,
+			"accounts": 132830,
+			"pushes": 1592068
+		},
+		{
+			"month": 201207,
+			"commits": 3787113,
+			"accounts": 138570,
+			"pushes": 1707989
+		},
+		{
+			"month": 201208,
+			"commits": 3972806,
+			"accounts": 144995,
+			"pushes": 1858649
+		},
+		{
+			"month": 201209,
+			"commits": 3910098,
+			"accounts": 153699,
+			"pushes": 1801211
+		},
+		{
+			"month": 201210,
+			"commits": 4588536,
+			"accounts": 173478,
+			"pushes": 2133832
+		},
+		{
+			"month": 201211,
+			"commits": 4687564,
+			"accounts": 180190,
+			"pushes": 2221714
+		},
+		{
+			"month": 201212,
+			"commits": 4436483,
+			"accounts": 180083,
+			"pushes": 2128535
+		},
+		{
+			"month": 201301,
+			"commits": 5454444,
+			"accounts": 202358,
+			"pushes": 2589880
+		},
+		{
+			"month": 201302,
+			"commits": 5386783,
+			"accounts": 209632,
+			"pushes": 2582092
+		},
+		{
+			"month": 201303,
+			"commits": 6367243,
+			"accounts": 239852,
+			"pushes": 3077994
+		},
+		{
+			"month": 201304,
+			"commits": 6624283,
+			"accounts": 247677,
+			"pushes": 3205384
+		},
+		{
+			"month": 201305,
+			"commits": 6747918,
+			"accounts": 250987,
+			"pushes": 3260768
+		},
+		{
+			"month": 201306,
+			"commits": 6405780,
+			"accounts": 240856,
+			"pushes": 3062913
+		},
+		{
+			"month": 201307,
+			"commits": 7133478,
+			"accounts": 256911,
+			"pushes": 3401618
+		},
+		{
+			"month": 201308,
+			"commits": 7058933,
+			"accounts": 254659,
+			"pushes": 3374223
+		},
+		{
+			"month": 201309,
+			"commits": 7099919,
+			"accounts": 264276,
+			"pushes": 3458394
+		},
+		{
+			"month": 201310,
+			"commits": 8303453,
+			"accounts": 299601,
+			"pushes": 4097463
+		},
+		{
+			"month": 201311,
+			"commits": 8164199,
+			"accounts": 308237,
+			"pushes": 4123725
+		},
+		{
+			"month": 201312,
+			"commits": 7693825,
+			"accounts": 301626,
+			"pushes": 3931079
+		},
+		{
+			"month": 201401,
+			"commits": 8763659,
+			"accounts": 321464,
+			"pushes": 4425177
+		},
+		{
+			"month": 201402,
+			"commits": 8895417,
+			"accounts": 335913,
+			"pushes": 4578024
+		},
+		{
+			"month": 201403,
+			"commits": 10270856,
+			"accounts": 374723,
+			"pushes": 5191971
+		},
+		{
+			"month": 201404,
+			"commits": 10691727,
+			"accounts": 395950,
+			"pushes": 5319570
+		},
+		{
+			"month": 201405,
+			"commits": 11000637,
+			"accounts": 403656,
+			"pushes": 5485985
+		},
+		{
+			"month": 201406,
+			"commits": 10462927,
+			"accounts": 384343,
+			"pushes": 5130098
+		},
+		{
+			"month": 201407,
+			"commits": 11111347,
+			"accounts": 387870,
+			"pushes": 5464235
+		},
+		{
+			"month": 201408,
+			"commits": 11055475,
+			"accounts": 389506,
+			"pushes": 5496004
+		},
+		{
+			"month": 201409,
+			"commits": 11897591,
+			"accounts": 424532,
+			"pushes": 5884673
+		},
+		{
+			"month": 201410,
+			"commits": 13526169,
+			"accounts": 470156,
+			"pushes": 6702092
+		},
+		{
+			"month": 201411,
+			"commits": 12970615,
+			"accounts": 488411,
+			"pushes": 6618122
+		},
+		{
+			"month": 201412,
+			"commits": 12425411,
+			"accounts": 474114,
+			"pushes": 6351291
+		},
+		{
+			"month": 201501,
+			"commits": 13898391,
+			"accounts": 505147,
+			"pushes": 6975218
+		},
+		{
+			"month": 201502,
+			"commits": 14133053,
+			"accounts": 520368,
+			"pushes": 7151029
+		},
+		{
+			"month": 201503,
+			"commits": 16888133,
+			"accounts": 594191,
+			"pushes": 8509645
+		},
+		{
+			"month": 201504,
+			"commits": 16430862,
+			"accounts": 595154,
+			"pushes": 8389396
+		},
+		{
+			"month": 201505,
+			"commits": 16359027,
+			"accounts": 597603,
+			"pushes": 8393936
+		},
+		{
+			"month": 201506,
+			"commits": 16050854,
+			"accounts": 581553,
+			"pushes": 8110721
+		},
+		{
+			"month": 201507,
+			"commits": 16412313,
+			"accounts": 573477,
+			"pushes": 8260244
+		},
+		{
+			"month": 201508,
+			"commits": 16331895,
+			"accounts": 571009,
+			"pushes": 8065238
+		},
+		{
+			"month": 201509,
+			"commits": 17619462,
+			"accounts": 631143,
+			"pushes": 8888879
+		},
+		{
+			"month": 201510,
+			"commits": 19548246,
+			"accounts": 683826,
+			"pushes": 9871140
+		},
+		{
+			"month": 201511,
+			"commits": 19781463,
+			"accounts": 709833,
+			"pushes": 10139450
+		},
+		{
+			"month": 201512,
+			"commits": 18805336,
+			"accounts": 683351,
+			"pushes": 9662805
+		},
+		{
+			"month": 201601,
+			"commits": 21012610,
+			"accounts": 705262,
+			"pushes": 10821781
+		},
+		{
+			"month": 201602,
+			"commits": 22232495,
+			"accounts": 761331,
+			"pushes": 11391615
+		},
+		{
+			"month": 201603,
+			"commits": 25420132,
+			"accounts": 855803,
+			"pushes": 13242373
+		},
+		{
+			"month": 201604,
+			"commits": 25410971,
+			"accounts": 868505,
+			"pushes": 13353709
+		},
+		{
+			"month": 201605,
+			"commits": 24804967,
+			"accounts": 865482,
+			"pushes": 13205080
+		},
+		{
+			"month": 201606,
+			"commits": 23025421,
+			"accounts": 812799,
+			"pushes": 12073321
+		},
+		{
+			"month": 201607,
+			"commits": 22387217,
+			"accounts": 782875,
+			"pushes": 11840276
+		},
+		{
+			"month": 201608,
+			"commits": 24424475,
+			"accounts": 815774,
+			"pushes": 12835803
+		},
+		{
+			"month": 201609,
+			"commits": 24316400,
+			"accounts": 887931,
+			"pushes": 13135005
+		},
+		{
+			"month": 201610,
+			"commits": 26064022,
+			"accounts": 957243,
+			"pushes": 14052790
+		},
+		{
+			"month": 201611,
+			"commits": 27479643,
+			"accounts": 993033,
+			"pushes": 14653465
+		},
+		{
+			"month": 201612,
+			"commits": 25265678,
+			"accounts": 951593,
+			"pushes": 13645705
+		},
+		{
+			"month": 201701,
+			"commits": 26594097,
+			"accounts": 975858,
+			"pushes": 14369364
+		},
+		{
+			"month": 201702,
+			"commits": 27472575,
+			"accounts": 1028247,
+			"pushes": 15058198
+		},
+		{
+			"month": 201703,
+			"commits": 32550264,
+			"accounts": 1159027,
+			"pushes": 18181780
+		},
+		{
+			"month": 201704,
+			"commits": 29577433,
+			"accounts": 1111455,
+			"pushes": 16483906
+		},
+		{
+			"month": 201705,
+			"commits": 30745911,
+			"accounts": 1134775,
+			"pushes": 16972885
+		},
+		{
+			"month": 201706,
+			"commits": 29269150,
+			"accounts": 1078132,
+			"pushes": 16255667
+		},
+		{
+			"month": 201707,
+			"commits": 28642356,
+			"accounts": 1052190,
+			"pushes": 16008353
+		},
+		{
+			"month": 201708,
+			"commits": 29735076,
+			"accounts": 1072243,
+			"pushes": 16569903
+		},
+		{
+			"month": 201709,
+			"commits": 29725106,
+			"accounts": 1145167,
+			"pushes": 16879430
+		},
+		{
+			"month": 201710,
+			"commits": 34289111,
+			"accounts": 1251985,
+			"pushes": 19485480
+		},
+		{
+			"month": 201711,
+			"commits": 35355774,
+			"accounts": 1284535,
+			"pushes": 20514711
+		},
+		{
+			"month": 201712,
+			"commits": 31682623,
+			"accounts": 1221393,
+			"pushes": 18661484
+		},
+		{
+			"month": 201801,
+			"commits": 33988918,
+			"accounts": 1276209,
+			"pushes": 19407853
+		},
+		{
+			"month": 201802,
+			"commits": 31776308,
+			"accounts": 1256875,
+			"pushes": 18070494
+		},
+		{
+			"month": 201803,
+			"commits": 38345222,
+			"accounts": 1424467,
+			"pushes": 22186891
+		},
+		{
+			"month": 201804,
+			"commits": 36016941,
+			"accounts": 1393297,
+			"pushes": 21834259
+		},
+		{
+			"month": 201805,
+			"commits": 35329250,
+			"accounts": 1399553,
+			"pushes": 20767470
+		},
+		{
+			"month": 201806,
+			"commits": 34534405,
+			"accounts": 1306418,
+			"pushes": 19969803
+		},
+		{
+			"month": 201807,
+			"commits": 33890048,
+			"accounts": 1257221,
+			"pushes": 19697279
+		},
+		{
+			"month": 201808,
+			"commits": 34313869,
+			"accounts": 1281711,
+			"pushes": 19823883
+		},
+		{
+			"month": 201809,
+			"commits": 32868433,
+			"accounts": 1343304,
+			"pushes": 19288828
+		},
+		{
+			"month": 201810,
+			"commits": 38109675,
+			"accounts": 1511266,
+			"pushes": 21923493
+		},
+		{
+			"month": 201811,
+			"commits": 36974661,
+			"accounts": 1511790,
+			"pushes": 21348465
+		},
+		{
+			"month": 201812,
+			"commits": 32995384,
+			"accounts": 1429155,
+			"pushes": 19392659
+		},
+		{
+			"month": 201901,
+			"commits": 36155076,
+			"accounts": 1412480,
+			"pushes": 20535777
+		},
+		{
+			"month": 201902,
+			"commits": 39407159,
+			"accounts": 1411582,
+			"pushes": 21606094
+		},
+		{
+			"month": 201903,
+			"commits": 45337040,
+			"accounts": 1599745,
+			"pushes": 25073198
+		},
+		{
+			"month": 201904,
+			"commits": 44320490,
+			"accounts": 1601505,
+			"pushes": 24912794
+		},
+		{
+			"month": 201905,
+			"commits": 45261621,
+			"accounts": 1601440,
+			"pushes": 25168013
+		},
+		{
+			"month": 201906,
+			"commits": 41991107,
+			"accounts": 1479678,
+			"pushes": 23339286
+		},
+		{
+			"month": 201907,
+			"commits": 44718621,
+			"accounts": 1486583,
+			"pushes": 24656366
+		},
+		{
+			"month": 201908,
+			"commits": 44475539,
+			"accounts": 1457687,
+			"pushes": 25237544
+		},
+		{
+			"month": 201909,
+			"commits": 42869285,
+			"accounts": 1540858,
+			"pushes": 24294685
+		},
+		{
+			"month": 201910,
+			"commits": 48730261,
+			"accounts": 1710964,
+			"pushes": 27280630
+		},
+		{
+			"month": 201911,
+			"commits": 48028260,
+			"accounts": 1711051,
+			"pushes": 26958390
+		},
+		{
+			"month": 201912,
+			"commits": 44749462,
+			"accounts": 1633039,
+			"pushes": 25555180
+		},
+		{
+			"month": 202001,
+			"commits": 46912280,
+			"accounts": 1612302,
+			"pushes": 26754047
+		},
+		{
+			"month": 202002,
+			"commits": 48983202,
+			"accounts": 1702494,
+			"pushes": 27894154
+		},
+		{
+			"month": 202003,
+			"commits": 57885242,
+			"accounts": 1891110,
+			"pushes": 32689504
+		},
+		{
+			"month": 202004,
+			"commits": 63383730,
+			"accounts": 2024635,
+			"pushes": 36579321
+		},
+		{
+			"month": 202005,
+			"commits": 63541055,
+			"accounts": 2070866,
+			"pushes": 36728859
+		},
+		{
+			"month": 202006,
+			"commits": 57865570,
+			"accounts": 1940721,
+			"pushes": 32774509
+		},
+		{
+			"month": 202007,
+			"commits": 59264650,
+			"accounts": 1896911,
+			"pushes": 34250784
+		},
+		{
+			"month": 202008,
+			"commits": 54899335,
+			"accounts": 1804147,
+			"pushes": 32493861
+		},
+		{
+			"month": 202009,
+			"commits": 61998360,
+			"accounts": 1963414,
+			"pushes": 37647847
+		},
+		{
+			"month": 202010,
+			"commits": 70851655,
+			"accounts": 2080176,
+			"pushes": 42308241
+		},
+		{
+			"month": 202011,
+			"commits": 66094323,
+			"accounts": 2048857,
+			"pushes": 39695129
+		},
+		{
+			"month": 202012,
+			"commits": 64491693,
+			"accounts": 2048770,
+			"pushes": 38648695
+		},
+		{
+			"month": 202101,
+			"commits": 65819663,
+			"accounts": 2068754,
+			"pushes": 39057961
+		},
+		{
+			"month": 202102,
+			"commits": 63032434,
+			"accounts": 2015300,
+			"pushes": 36835090
+		},
+		{
+			"month": 202103,
+			"commits": 73489912,
+			"accounts": 2275599,
+			"pushes": 42924761
+		},
+		{
+			"month": 202104,
+			"commits": 73967922,
+			"accounts": 2287537,
+			"pushes": 42413928
+		},
+		{
+			"month": 202105,
+			"commits": 70203031,
+			"accounts": 2280865,
+			"pushes": 41310024
+		},
+		{
+			"month": 202106,
+			"commits": 74034772,
+			"accounts": 2221401,
+			"pushes": 42193409
+		},
+		{
+			"month": 202107,
+			"commits": 72930503,
+			"accounts": 2085612,
+			"pushes": 41358970
+		},
+		{
+			"month": 202108,
+			"commits": 66345679,
+			"accounts": 2000541,
+			"pushes": 38543079
+		},
+		{
+			"month": 202109,
+			"commits": 71949264,
+			"accounts": 2186149,
+			"pushes": 42336872
+		},
+		{
+			"month": 202110,
+			"commits": 34585121,
+			"accounts": 1740993,
+			"pushes": 20351339
+		},
+		{
+			"month": 202111,
+			"commits": 77537782,
+			"accounts": 2333676,
+			"pushes": 46149499
+		},
+		{
+			"month": 202112,
+			"commits": 78701908,
+			"accounts": 2319009,
+			"pushes": 48278577
+		},
+		{
+			"month": 202201,
+			"commits": 82365115,
+			"accounts": 2355166,
+			"pushes": 48473024
+		},
+		{
+			"month": 202202,
+			"commits": 76053768,
+			"accounts": 2300128,
+			"pushes": 43686817
+		},
+		{
+			"month": 202203,
+			"commits": 88451088,
+			"accounts": 2520042,
+			"pushes": 50695721
+		},
+		{
+			"month": 202204,
+			"commits": 85378996,
+			"accounts": 2540837,
+			"pushes": 49727598
+		},
+		{
+			"month": 202205,
+			"commits": 84449836,
+			"accounts": 2556610,
+			"pushes": 50125181
+		},
+		{
+			"month": 202206,
+			"commits": 77586064,
+			"accounts": 2450548,
+			"pushes": 47790214
+		},
+		{
+			"month": 202207,
+			"commits": 82362245,
+			"accounts": 2349147,
+			"pushes": 50909974
+		},
+		{
+			"month": 202208,
+			"commits": 91990555,
+			"accounts": 2457728,
+			"pushes": 56511135
+		},
+		{
+			"month": 202209,
+			"commits": 94256879,
+			"accounts": 2622745,
+			"pushes": 59671923
+		},
+		{
+			"month": 202210,
+			"commits": 99938400,
+			"accounts": 2766405,
+			"pushes": 62374332
+		},
+		{
+			"month": 202211,
+			"commits": 97410872,
+			"accounts": 2818574,
+			"pushes": 60060617
+		},
+		{
+			"month": 202212,
+			"commits": 92769517,
+			"accounts": 2623399,
+			"pushes": 58258468
+		},
+		{
+			"month": 202301,
+			"commits": 100155639,
+			"accounts": 2629615,
+			"pushes": 63287370
+		},
+		{
+			"month": 202302,
+			"commits": 95858788,
+			"accounts": 2717669,
+			"pushes": 58189704
+		},
+		{
+			"month": 202303,
+			"commits": 108060753,
+			"accounts": 3011433,
+			"pushes": 65068594
+		},
+		{
+			"month": 202304,
+			"commits": 99871209,
+			"accounts": 2952200,
+			"pushes": 61356276
+		},
+		{
+			"month": 202305,
+			"commits": 112007174,
+			"accounts": 2975299,
+			"pushes": 61819154
+		},
+		{
+			"month": 202306,
+			"commits": 104365139,
+			"accounts": 2811749,
+			"pushes": 59793746
+		},
+		{
+			"month": 202307,
+			"commits": 105312698,
+			"accounts": 2718166,
+			"pushes": 63319788
+		},
+		{
+			"month": 202308,
+			"commits": 105368980,
+			"accounts": 2739967,
+			"pushes": 66997134
+		},
+		{
+			"month": 202309,
+			"commits": 104381806,
+			"accounts": 2924372,
+			"pushes": 66436744
+		},
+		{
+			"month": 202310,
+			"commits": 111217192,
+			"accounts": 3172702,
+			"pushes": 69962630
+		},
+		{
+			"month": 202311,
+			"commits": 122132607,
+			"accounts": 3103900,
+			"pushes": 81480360
+		},
+		{
+			"month": 202312,
+			"commits": 136453163,
+			"accounts": 2935936,
+			"pushes": 102166881
+		},
+		{
+			"month": 202401,
+			"commits": 136317000,
+			"accounts": 2969509,
+			"pushes": 97165519
+		},
+		{
+			"month": 202402,
+			"commits": 153795078,
+			"accounts": 3055055,
+			"pushes": 114274038
+		},
+		{
+			"month": 202403,
+			"commits": 138890616,
+			"accounts": 3318905,
+			"pushes": 97502948
+		},
+		{
+			"month": 202404,
+			"commits": 163153672,
+			"accounts": 3529122,
+			"pushes": 95358636
+		},
+		{
+			"month": 202405,
+			"commits": 143028649,
+			"accounts": 3422469,
+			"pushes": 89112728
+		},
+		{
+			"month": 202406,
+			"commits": 123876544,
+			"accounts": 3132068,
+			"pushes": 84168631
+		},
+		{
+			"month": 202407,
+			"commits": 130977518,
+			"accounts": 3053935,
+			"pushes": 85933571
+		},
+		{
+			"month": 202408,
+			"commits": 170274751,
+			"accounts": 3054240,
+			"pushes": 88430844
+		},
+		{
+			"month": 202409,
+			"commits": 130169056,
+			"accounts": 3301895,
+			"pushes": 88002505
+		},
+		{
+			"month": 202410,
+			"commits": 138726056,
+			"accounts": 3493869,
+			"pushes": 93888752
+		},
+		{
+			"month": 202411,
+			"commits": 138613210,
+			"accounts": 3518579,
+			"pushes": 90380159
+		},
+		{
+			"month": 202412,
+			"commits": 137339725,
+			"accounts": 3402242,
+			"pushes": 94080371
+		},
+		{
+			"month": 202501,
+			"commits": 147775788,
+			"accounts": 3350979,
+			"pushes": 103148487
+		},
+		{
+			"month": 202502,
+			"commits": 143548783,
+			"accounts": 3536405,
+			"pushes": 98001993
+		},
+		{
+			"month": 202503,
+			"commits": 164467760,
+			"accounts": 3897995,
+			"pushes": 111011062
+		},
+		{
+			"month": 202504,
+			"commits": 162644902,
+			"accounts": 3979423,
+			"pushes": 103859545
+		},
+		{
+			"month": 202505,
+			"commits": 140474220,
+			"accounts": 4069917,
+			"pushes": 95483219
+		},
+		{
+			"month": 202506,
+			"commits": 98639540,
+			"accounts": 3653438,
+			"pushes": 66623252
+		},
+		{
+			"month": 202507,
+			"commits": 107913605,
+			"accounts": 3601831,
+			"pushes": 71426836
+		},
+		{
+			"month": 202508,
+			"commits": 106087509,
+			"accounts": 3533563,
+			"pushes": 71701375
+		},
+		{
+			"month": 202509,
+			"commits": 103479402,
+			"accounts": 3705677,
+			"pushes": 71506645
+		}
+	],
+
+	"totals":
+	{
+		"month": 0,
+		"commits": 8859361800,
+		"accounts": 49522457,
+		"pushes": 5405740205
+	},
+
+	"rows": 176,
+
+	"statistics":
+	{
+		"elapsed": 2.817740535,
+		"rows_read": 5650207044,
+		"bytes_read": 62277239903
+	}
+}

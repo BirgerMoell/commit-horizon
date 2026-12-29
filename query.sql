@@ -1,0 +1,1 @@
+SELECT toYYYYMM(created_at) AS month,sum(push_size) AS commits,uniq(actor_login) AS accounts,count() AS pushes FROM github_events WHERE event_type='PushEvent' AND created_at >= '2011-02-01' AND created_at < '2025-10-01' AND push_size BETWEEN 1 AND 100 AND actor_login!='' GROUP BY month WITH TOTALS ORDER BY month FORMAT JSON
