@@ -1,6 +1,23 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commit Horizon — Public GitHub activity</title>
+<link rel="canonical" href="https://birgermoell.github.io/commit-horizon/">
+<meta name="description" content="Watch 15 years of GitHub activity unfold in 10 seconds, from the first million commits to billions.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Commit Horizon">
+<meta property="og:title" content="The Singularity — Commit Horizon">
+<meta property="og:description" content="Watch 15 years of GitHub activity unfold in 10 seconds, from the first million commits to billions.">
+<meta property="og:url" content="https://birgermoell.github.io/commit-horizon/">
+<meta property="og:image" content="https://birgermoell.github.io/commit-horizon/social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Singularity. A bright arc of particles traces GitHub commit growth from 2011 to 2026.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Singularity — Commit Horizon">
+<meta name="twitter:description" content="Watch 15 years of GitHub activity unfold in 10 seconds, from the first million commits to billions.">
+<meta name="twitter:image" content="https://birgermoell.github.io/commit-horizon/social.png">
+<meta name="twitter:image:alt" content="The Singularity. A bright arc of particles traces GitHub commit growth from 2011 to 2026.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#050505;color:#fafafa;font:12px Arial,sans-serif}
 main{height:100vh;height:100svh;min-height:640px;display:flex;flex-direction:column;padding:0 5vw}
@@ -39,6 +56,18 @@ dialog::backdrop{background:#000c}dialog p{margin:16px 0;font-size:15px}dialog b
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:700px){#epoch{top:48%;font-size:21vw}#coverage{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#mark{animation:none}}
+@media(min-width:701px){
+  main{width:min(90vw,max(620px,84vh));padding:0;margin:auto;container-type:inline-size}
+  header,footer{height:7vh;min-height:50px}
+  article{top:6%}
+  h1{font-size:10cqw;margin:1.6vh 0}
+  #epoch{font-size:17cqw}
+  nav{margin-top:2vh}
+  .row{padding:2vh 0}
+  .row>div:nth-child(2){min-width:20%}
+  output{font-size:clamp(22px,3.55cqw,42px)}
+  small,time{font-size:clamp(9px,1.35cqw,12px)}
+}
 </style>
 <main>
 <header><strong><svg width="31" height="31" viewBox="-16 -16 32 32" id="mark"></svg>Commit Horizon</strong><button onclick="info.showModal()">Methodology　↗</button></header>
@@ -81,7 +110,8 @@ for(let r of d)r.total=sum+=r.commits
 function build(){
 w=c.clientWidth;h=c.clientHeight;let scale=Math.min(devicePixelRatio,2)
 for(let b of [c,layer]){b.width=w*scale;b.height=h*scale;b.getContext('2d').scale(scale,scale)}
-base=h*.91-10;amp=base-Math.max(h*.09,el('article').offsetTop+el('article').offsetHeight+20-(innerWidth>700?mode?115:190:0))
+base=h*.91-10
+amp=base-(innerWidth>700?h*.095:Math.max(h*.09,el('article').offsetTop+el('article').offsetHeight+20))
 let vals=d.map(r=>mode===2?r.pushes:mode?r.commits:r.total),peak=Math.max(...vals)
 ys=vals.map(v=>base-amp*v/peak)
 let seed=9,rand=()=> (seed=seed*16807%2147483647)/2147483647
