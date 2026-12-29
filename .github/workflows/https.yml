@@ -1,0 +1,26 @@
+name: Enable HTTPS when the Pages certificate is ready
+on: workflow_dispatch
+permissions:
+  pages: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - name: Verify the certificate and enable redirects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          site="https://singularity.birgermoell.com"
+          api="repos/$GITHUB_REPOSITORY/pages"
+          for attempt in {1..120}; do
+            if curl -fsS --max-time 10 "$site/" | grep -q 'id="pace"'; then
+              test "$(gh api "$api" --jq .cname)" = singularity.birgermoell.com
+              gh api -X PUT "$api" -F https_enforced=true
+              gh api "$api" --jq .https_enforced | grep -x true
+              curl -fsS "$site/favicon.svg" | grep '<svg'
+              exit 0
+            fi
+            sleep 60
+          done
+          exit 1
