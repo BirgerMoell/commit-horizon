@@ -16,7 +16,7 @@ label,small,time,.ticks{font:11px 'Courier New',monospace;text-transform:upperca
 h1{font:normal min(9vw,15vh) 'Times New Roman',serif;letter-spacing:-.074em;margin:2vh 0 1.8vh;line-height:.95}
 p{font-size:16px;line-height:1.55;color:#bbb;margin:0}
 nav{display:inline-flex;border:1px solid #444;border-radius:30px;padding:3px;pointer-events:auto;margin-top:3vh;background:#090909}
-nav button{padding:9px 18px;border-radius:24px;color:#bbb}
+nav button{padding:9px 13px;border-radius:24px;color:#bbb}
 [aria-pressed=true]{color:black!important;background:white}
 .ticks{position:absolute;bottom:2%;left:0;right:0;display:flex;justify-content:space-between;pointer-events:none}
 .row{border-top:1px solid #333;border-bottom:1px solid #333;padding:2.8vh 0}
@@ -28,49 +28,56 @@ footer{color:#aaa}a{text-underline-offset:4px}
 input{appearance:none;background:linear-gradient(#777,#777) center/100% 1px no-repeat}input::-webkit-slider-thumb{appearance:none;background:white;width:11px;height:11px;border-radius:50%}
 dialog{background:#101010;border:1px solid #444;color:white;max-width:min(510px,94vw);padding:30px}
 dialog::backdrop{background:#000c}dialog p{margin:16px 0;font-size:15px}dialog button{float:right;font-size:22px}h2{font:36px Georgia;margin:0}
-@media(max-width:700px){h1{font-size:13vw}article{top:5%}p{font-size:14px;max-width:290px}small,label,.ticks{font-size:9px;letter-spacing:.7px}strong{font-size:14px;gap:6px}.row{display:grid;grid-template-columns:1fr 1fr;gap:18px 6px}#play{width:38px;height:38px;margin-right:8px}footer{font-size:11px}nav{margin-top:16px}header,footer{height:8vh;min-height:56px}output{font-size:5.6vw}main{min-height:720px}}
+@media(max-width:700px){h1{font-size:13vw}article{top:5%}p{font-size:14px;max-width:90vw;font-size:12px}small,label,.ticks{font-size:9px;letter-spacing:.7px}strong{font-size:14px;gap:6px}.row{display:grid;grid-template-columns:1fr 1fr;gap:18px 6px}#play{width:38px;height:38px;margin-right:8px}footer{font-size:11px}nav{margin-top:16px}header,footer{height:8vh;min-height:56px}output{font-size:5.6vw}main{min-height:720px}}
 </style>
 <main>
 <header><strong><svg width="31" height="31" viewBox="-16 -16 32 32" id="mark"></svg>Commit Horizon</strong><button onclick="info.showModal()">Methodology　↗</button></header>
 <section><canvas aria-label="Commit history. Use the timeline slider to inspect each month."></canvas>
-<article><label>GitHub activity　 /　 2011 — 2025</label>
+<article><label>GitHub activity　 /　 2011 — <span id="end"></span></label>
 <h1>The Singularity</h1>
-<p>Fourteen years of public code.<br>Nearly 50 million GitHub accounts.</p>
-<nav><button aria-pressed="true">Cumulative</button><button aria-pressed="false">Monthly</button></nav></article>
+<p><span id="coverage"></span><br><span id="notice"></span></p>
+<nav><button aria-pressed="true">Cumulative</button><button aria-pressed="false">Monthly</button><button aria-pressed="false">Pushes</button></nav></article>
 <input type="range" min="0" max="175" value="175" aria-label="Month">
 <div class="ticks"></div></section>
 <div class="row"><strong><button id="play" aria-label="Replay timeline">▶</button><time></time></strong>
 <div><small id="metric">Total commits</small><output></output></div>
 <div><small>Active accounts</small><output></output></div>
-<div><small>Commits / second</small><output></output></div></div>
+<div><small id="rate">Commits / second</small><output></output></div></div>
 <footer><span>Data via <a href="https://www.gharchive.org/">GH Archive</a> &amp; <a href="https://play.clickhouse.com/">ClickHouse</a></span><a href="https://github.com/BirgerMoell/commit-horizon">View source ↗</a></footer>
 </main>
 <dialog id="info"><button onclick="info.close()" aria-label="Close">×</button><h2>Behind the curve</h2>
-<p>From February 2011 through September 2025, about 49.5 million distinct GitHub logins pushed 8.86 billion reported commits. September’s monthly volume grew 55-fold from 2011 to 2025, but fell 21% from September 2024. The record shows rapid growth with reversals. It doesn’t establish an exponential law.</p>
-<p>The bright line plots cumulative or monthly commits on a linear scale from zero. The surrounding particles are illustrative. Active accounts and average commits per second always refer to the selected UTC month.</p>
-<p>We sum public PushEvent sizes from 1 to 100 to limit bulk imports and extreme spikes. Repeated commits and bots can count. Pushers may differ from authors. ClickHouse’s uniq estimates distinct logins. Archive gaps can affect totals. October 2025 is excluded because push sizes disappear during that month.</p>
+<p id="asof"></p>
+<p>Pushes shows monthly public GitHub push events. A push can contain multiple commits. For February 2011 through September 2025 we sum reported sizes from 1 to 100 to limit bulk imports.</p>
+<p>From October 2025 the archive lacks consistent sizes. We multiply each month’s observed pushes by <span id="ratio"></span>, the filtered commit total divided by all pushes in October 2024 through September 2025. Changes in push size or automation can make these estimates inaccurate.</p>
+<p>The final month is partial. Rates use elapsed UTC time. Accounts are approximate distinct pusher logins. Bots, repeated commits and archive gaps affect these figures. The linear chart starts at zero. Particles are decorative.</p>
 <p><a href="data.json" download>Download data</a>　 <a href="query.sql">View SQL</a></p></dialog>
 <script>
 for(let j=0;j<24;j++)mark.innerHTML+='<path stroke="white" stroke-width="1.5" transform="rotate('+j*15+')" d="M0 5V15"/>'
 const el=s=>document.querySelector(s),c=el('canvas'),g=c.getContext('2d'),slider=el('input'),buttons=document.querySelectorAll('nav button')
-fetch('data.json').then(r=>r.json()).then(({data:d})=>{
+fetch('data.json').then(r=>r.json()).then(({data:d,through,accounts,calibration})=>{
+const stamp=through.slice(0,16)+' UTC'
+el('#end').textContent=through.slice(0,4)
+el('#coverage').textContent=(accounts/1e6).toFixed(1)+'M accounts · '+stamp
+el('#asof').textContent='Latest public push in this snapshot: '+stamp+'. Refresh scheduled every six hours.'
+el('#ratio').textContent=calibration.toFixed(3)
+slider.max=slider.value=d.length-1
 let sum=0,mode=0,i=d.length-1,timer,w,h,base,amp,ys,layer=document.createElement('canvas'),a=layer.getContext('2d'),n=i
 for(let r of d)r.total=sum+=r.commits
 function build(){
 w=c.clientWidth;h=c.clientHeight;let scale=Math.min(devicePixelRatio,2)
 for(let b of [c,layer]){b.width=w*scale;b.height=h*scale;b.getContext('2d').scale(scale,scale)}
 base=h*.91-10;amp=base-Math.max(h*.09,el('article').offsetTop+el('article').offsetHeight+20-(innerWidth>700?mode?115:190:0))
-let vals=d.map(r=>mode?r.commits:r.total),peak=Math.max(...vals)
+let vals=d.map(r=>mode===2?r.pushes:mode?r.commits:r.total),peak=Math.max(...vals)
 ys=vals.map(v=>base-amp*v/peak)
 let seed=9,rand=()=> (seed=seed*16807%2147483647)/2147483647
 let step=innerWidth<700?4:2
 el('.ticks').innerHTML=''
-for(let k=0;k<=14;k+=step){
-let x=k/14*w
+let ticks=step===4?2:7
+for(let k=0;k<=ticks;k++){
+let x=k/ticks*w
 a.fillStyle='#ffffff10';a.fillRect(x,h*.06,1,base-h*.06)
-el('.ticks').innerHTML+='<span>'+(2011+k)+'</span>'
+el('.ticks').innerHTML+='<span>'+Math.floor(d[Math.round(k*n/ticks)].month/100)+'</span>'
 }
-if(step===4)el('.ticks').innerHTML='<span>2011</span><span>2018</span><span>2025</span>'
 function y(t){let p=t*n,k=Math.floor(p);return ys[k]+((ys[k+1]??ys[k])-ys[k])*(p-k)}
 a.globalCompositeOperation='lighter'
 for(let l=0;l<105;l++){
@@ -104,9 +111,15 @@ g.fillStyle=glow;g.fillRect(x-88,b-88,176,176)
 g.fillStyle='white';g.beginPath();g.arc(Math.min(w-4,Math.max(4,x)),b,4,0,7);g.fill()
 slider.value=i;slider.setAttribute('aria-valuetext',el('time').textContent=new Date(year,m-1).toLocaleString('en-US',{month:'short',year:'numeric'}))
 let out=document.querySelectorAll('output')
-out[0].value=(mode?r.commits:r.total).toLocaleString('en-US')
+let est=mode!==2&&r.estimated
+el('#notice').textContent=mode===2?'Observed monthly pushes · Last month partial':'Estimates from Oct 2025 · Last month partial'
+metric.textContent=mode===2?'Monthly pushes':(est?'Est. ':'')+(mode?'monthly':'total')+' commits'
+el('#rate').textContent=mode===2?'Pushes / sec':(est?'Est. ':'')+'commits / sec'
+let value=mode===2?r.pushes:mode?r.commits:r.total
+out[0].value=est?Intl.NumberFormat('en-US',{notation:'compact',maximumSignificantDigits:4}).format(value):value.toLocaleString('en-US')
 out[1].value=r.accounts.toLocaleString('en-US')
-out[2].value=(r.commits/86400/new Date(year,m,0).getDate()).toFixed(2)
+let secs=((i===n?Date.parse(through.replace(' ','T')+'Z')+1000:Date.UTC(year,m,1))-Date.UTC(year,m-1,1))/1000
+out[2].value=((mode===2?r.pushes:r.commits)/secs).toFixed(2)
 }
 function stop(){clearInterval(timer);timer=null;play.textContent='▶';play.setAttribute('aria-label','Play timeline')}
 play.onclick=()=>{if(timer)return stop();if(i===n)i=0;draw();play.textContent='Ⅱ';play.setAttribute('aria-label','Pause timeline');timer=setInterval(()=>{i++;draw();if(i===n)stop()},85)}
@@ -114,7 +127,7 @@ slider.oninput=()=>{stop();i=+slider.value;draw()}
 function seek(e){stop();i=Math.max(0,Math.min(n,Math.round(n*e.offsetX/w)));draw()}
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);seek(e)}
 c.onpointermove=e=>{if(e.buttons)seek(e)}
-buttons.forEach((btn,k)=>btn.onclick=()=>{mode=k;buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn));metric.textContent=k?'Monthly commits':'Total commits';build()})
+buttons.forEach((btn,k)=>btn.onclick=()=>{mode=k;buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn));build()})
 new ResizeObserver(build).observe(c)
 })
 </script></html>

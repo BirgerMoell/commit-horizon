@@ -1,0 +1,25 @@
+name: Refresh public activity
+on:
+  schedule:
+    - cron: '27 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: refresh
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 refresh.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --quiet data.json; then
+            git commit -m "Refresh GitHub activity" data.json
+            git push
+          fi
+          gh api -X POST repos/$GITHUB_REPOSITORY/pages/builds
