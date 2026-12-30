@@ -97,6 +97,11 @@ dialog::backdrop{background:#000c}dialog p{margin:16px 0;font-size:15px}dialog b
 .band .readout{font:13px monospace;color:#ddd}
 #pace .jump{display:inline-block;margin-top:18px}
 @media(max-width:550px){.band .readout{font-size:11px}.band small{letter-spacing:0}}
+#future{margin-top:9vh;border-top:1px solid #444;padding:clamp(44px,7vh,100px) 0}
+#future p{font-size:clamp(18px,2.4vh,24px);line-height:1.55;max-width:48ch;color:#ccc;margin:1.2em 0}
+#pace #future h2{font-size:clamp(44px,min(9vw,9vh),96px);max-width:16ch}
+#future .closing{font:normal clamp(27px,min(6vw,5.5vh),60px)/1.15 'Times New Roman',serif;letter-spacing:-.04em;color:white;margin:1.5em 0 .6em}
+#future a{text-decoration:none}
 </style></head><body>
 <main>
 <header><strong><svg width="31" height="31" viewBox="-16 -16 32 32" id="mark"></svg>Commit Horizon</strong><button onclick="info.showModal()">Methodology　↗</button></header>
@@ -128,6 +133,15 @@ dialog::backdrop{background:#000c}dialog p{margin:16px 0;font-size:15px}dialog b
 <p class="note">Each row holds 50 million commits. Brighter dots mean faster growth. Tap a dot or use the arrow keys to see its estimated date and duration.</p>
 <div id="bands"></div>
 <a class="jump" href="#pace">↑ Back to billions</a>　<a class="jump" href="#">Back to top ↑</a>
+</div>
+<div id="future" role="region" aria-labelledby="future-title">
+<small>04　 /　 A note from Birger</small>
+<h2 id="future-title">What will we do with the time?</h2>
+<p>I believe the singularity has begun. We’ve taught machines to do things we once thought only a human mind could do.</p>
+<p>When technology frees us from an hour of drudgery, I hope we spend some of that hour with each other. Call a friend. Stay a little longer at the dinner table.</p>
+<p>We can build a wonderful future together if we don’t let fear make our choices for us.</p>
+<p class="closing">Trust. Let go. Be open.</p>
+<small><a href="https://github.com/BirgerMoell">Birger Moell ↗</a></small>
 </div>
 <footer><span>Data via <a href="https://www.gharchive.org/">GH Archive</a> &amp; <a href="https://play.clickhouse.com/">ClickHouse</a></span><a href="https://github.com/BirgerMoell/commit-horizon">View source ↗</a></footer>
 </div>
