@@ -1,6 +1,6 @@
 {
-  "through": "2027-01-01 18:06:36",
-  "accounts": 66765978,
+  "through": "2027-01-02 05:50:24",
+  "accounts": 66784357,
   "calibration": 1.4768741143255724,
   "data": [
     {
@@ -1525,19 +1525,19 @@
     },
     {
       "month": 202612,
-      "pushes": 208356458,
-      "accounts": 6547207,
+      "pushes": 209999837,
+      "accounts": 6567309,
       "latest": "2026-12-31 23:59:59",
       "estimated": true,
-      "commits": 307716259
+      "commits": 310143323
     },
     {
       "month": 202701,
-      "pushes": 1536648,
-      "accounts": 297539,
-      "latest": "2027-01-01 18:06:36",
+      "pushes": 2989830,
+      "accounts": 464135,
+      "latest": "2027-01-02 05:50:24",
       "estimated": true,
-      "commits": 2269436
+      "commits": 4415603
     }
   ]
 }
